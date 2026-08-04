@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from "react"
+import './SearchBar.css'
 
 const SearchBar = ({search, setSearch, fetchMovies}) => {
     const [searchTerm, setSearchTerm] = useState("");
@@ -13,8 +14,9 @@ const SearchBar = ({search, setSearch, fetchMovies}) => {
   }
 
   return (
+    <form onSubmit={handleSubmit} className="search-form">
     <div className="search-bar">
-      <form onSubmit={handleSubmit} className="search-form">
+      
         <input className="search-input"
           type="text"
           placeholder="Search movies..."
@@ -24,8 +26,9 @@ const SearchBar = ({search, setSearch, fetchMovies}) => {
       
       <button className="search-btn">Search</button>
     
-      </form>
+      
     </div>
+    </form>
   )
 }
 

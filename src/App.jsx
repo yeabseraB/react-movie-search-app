@@ -2,7 +2,12 @@ import React from 'react'
 import SearchBar from './components/SearchBar';
 import { useState} from 'react'
 import MovieList from './components/MovieList';
+import NavBar from './components/NavBar';
 import './App.css'
+import  Explore  from './pages/Explore';
+import Hero from './components/Hero';
+import Movies  from './pages/Movies';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 const App = () => {
   const [search, setSearch] = useState("");
@@ -29,15 +34,30 @@ const App = () => {
   
   return (
     <div>
-      <h1>Movie Search</h1>
-      <SearchBar
-        search={search}
-        setSearch={setSearch}
-        fetchMovies={fetchMovies}
-      />
-      {loading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
-      <MovieList movies={movies}/>
+      <BrowserRouter> 
+        <NavBar />
+      
+        <Routes>
+          <Route path="/" element={<Explore
+           search={search}
+           setSearch={setSearch}
+           fetchMovies={fetchMovies}
+           movies={movies}
+           loading={loading}
+           error={error} 
+           />
+        } 
+        />
+          <Route path="/movies" element={<Movies
+          search={search}
+          setSearch={setSearch}
+          fetchMovies={fetchMovies}
+          movies={movies} />} />
+        
+      
+      
+       </Routes>
+       </BrowserRouter>
     </div>
   )
 }
