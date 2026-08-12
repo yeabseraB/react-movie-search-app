@@ -1,19 +1,39 @@
 import React from 'react' 
+import { useNavigate } from "react-router-dom";
+import './MovieCard.css';
 
 const MovieCard = ({ movie }) => {
+  const navigate = useNavigate();
   return (
-    <div className="movie-card">
-      {movie.poster_path && (
+    <article className="movie-card"
+    onClick={() => navigate(`/movie/${movie.id}`)}>
+      <div className="movie-poster-wrapper">
+      {movie.poster_path ? (
         <img
           src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
           alt={movie.title}
-          width="200"
-        />)}
+        />
+      ) : (
+          <div className="poster-placeholder">
+          No poster
+        </div>
+                )}
+        <div className="movie-rating">
+          {movie.vote_average?.toFixed(1)}
+        </div>
+        <div className="movie-card-overlay">
+        <span> View Details</span>
+        </div>
+      </div>
+      <div className="movie-card-info">
       <h2>{movie.title}</h2>
-      <p>{movie.overview}</p>
-      <p>{movie.release_date}</p>
-    </div>
+      </div>
+      <p className="movie-year">
+          {movie.release_date?.slice(0, 4)}
+        </p>
+        
+    </article>
   );
 }
 
-export default MovieCard
+export default MovieCard;

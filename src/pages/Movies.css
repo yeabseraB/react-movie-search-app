@@ -1,35 +1,126 @@
-.movies-page{
-    width:90%;
-    margin:auto;
-    color:white;
-    padding-top:40px;
+/* Container & Base Styles */
+.movies-page {
+  min-height: 100vh;
+
+  padding: 70px 5% 100px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(74, 17, 24, 0.35),
+      transparent 45%
+    ),
+    #16090c;
+
+  color: #fff8f0;
+}
+.movies-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+.movies-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: #ffffff;
+  text-transform: capitalize;
+  text-align: center;
+}
+.movies-header p {
+  color: #bdaeb0;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.movies-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  margin-bottom: 32px;
+  width: 100%;
 }
 
-.movies-header h1{
-    font-size:3rem;
+/* Genre Buttons Layout */
+.genre {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex-wrap: wrap;
 }
 
-.movies-header p{
-    color:#999;
-    margin-top:10px;
-    margin-bottom:30px;
-}
-.genres{
-    display:flex;
-    gap:15px;
-    flex-wrap:wrap;
-    margin:30px 0;
+.genre button {
+  padding: 8px 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  color: #cfc1c3;
+
+  font-size: 0.85rem;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.genres button{
-    padding:10px 20px;
-    border-radius:25px;
-    background:transparent;
-    border:1px solid #555;
-    color:white;
-    cursor:pointer;
+.genre button:hover {
+  border-color: rgba(242, 195, 107, 0.5);
+
+  color: #f2c36b;
+}
+/* Active Genre Styling */
+.genre button.active {
+  background: #f2c36b;
+
+  border-color: #f2c36b;
+
+  color: #241014;
+
+  font-weight: 600;
+}
+.movies-controls {
+  max-width: 1200px;
+
+  margin-top: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 35px;
+}
+.movies-controls select {
+  min-width: 150px;
+
+  padding: 10px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+
+  background: #241014;
+
+  color: #fff8f0;
+
+  font-size: 0.9rem;
+
+  cursor: pointer;
+
+  outline: none;
 }
 
-.genres button:hover{
-    background:#E50914;
+.movies-controls select:focus {
+  border-color: rgba(242, 195, 107, 0.7);
+}
+
+.movies-controls option {
+  background: #241014;
+  color: #fff8f0;
 }

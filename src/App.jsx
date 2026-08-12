@@ -1,5 +1,4 @@
 import React from 'react'
-import SearchBar from './components/SearchBar';
 import { useState} from 'react'
 import MovieList from './components/MovieList';
 import NavBar from './components/NavBar';
@@ -8,11 +7,14 @@ import  Explore  from './pages/Explore';
 import Hero from './components/Hero';
 import Movies  from './pages/Movies';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import MovieDetails from './pages/MovieDetails';
 
 const App = () => {
   const [search, setSearch] = useState("");
   const[movies, setMovies] = useState([]);
   const[loading, setLoading] = useState(false);
+  const[selectedGenre, setSelectedGenre] = useState(null);
+  const[sortOption, setSortOption] = useState("popular");
   const[error, setError]=useState("");
   const url = `https://api.themoviedb.org/3/search/movie?api_key=${import.meta.env.VITE_MOVIE_API_KEY}&query=`;
   const fetchMovies = async (query) =>{
@@ -31,7 +33,55 @@ const App = () => {
     }
     console.log(import.meta.env.VITE_MOVIE_API_KEY);
   };
+  const fetchMoviesByGenre = async (genreId) =>{
+    try{
+      setLoading(true);
+      setError("");
+
+      let url= "";
+      if (genreId === null){
+         url = `https://api.themoviedb.org/3/movie/popular?api_key=${import.meta.env.VITE_MOVIE_API_KEY}`;
+    } else {
+      url = `https://api.themoviedb.org/3/discover/movie?api_key=${import.meta.env.VITE_MOVIE_API_KEY}&with_genres=${genreId}`;
+    }
+  const response = await fetch(url);
+  const data = await response.json();
   
+  setMovies(data.results || []);
+ } catch (err) {
+    setError("Failed to fetch movies.");
+  } finally {
+    setLoading(false);
+  }
+  };
+  const fetchMoviesBySort = async (sort) =>{
+    try{
+      setLoading(true);
+      setError("");
+
+      let url = "";
+
+      if (sort === "popular"){
+
+      url = `https://api.themoviedb.org/3/movie/popular?api_key=${import.meta.env.VITE_MOVIE_API_KEY}`;
+      } 
+      else if (sort === "top_rated") {
+      url = `https://api.themoviedb.org/3/movie/top_rated?api_key=${import.meta.env.VITE_MOVIE_API_KEY}`;
+      } 
+      else if (sort === "latest") {
+        url = `https://api.themoviedb.org/3/movie/now_playing?api_key=${import.meta.env.VITE_MOVIE_API_KEY}`;
+      }
+      const response = await fetch(url);
+      const data = await response.json();
+
+      setMovies(data.results || []);
+    }catch(err){
+      setError(" failed to fetch movies.");
+    }finally{
+      setLoading(false);
+    }
+  };
+
   return (
     <div>
       <BrowserRouter> 
@@ -47,19 +97,35 @@ const App = () => {
            error={error} 
            />
         } 
+        
         />
-          <Route path="/movies" element={<Movies
+        <Route
+          path="/movie/:id"
+          element={<MovieDetails />}
+        />
+          <Route path="/movies" element={
+          <Movies
           search={search}
           setSearch={setSearch}
           fetchMovies={fetchMovies}
-          movies={movies} />} />
+          movies={movies} 
+          fetchMoviesByGenre={fetchMoviesByGenre}
+          selectedGenre={selectedGenre}
+          setSelectedGenre={setSelectedGenre}
+          sortOption = {sortOption}
+          setSortOption = {setSortOption}
+          fetchMoviesBySort = {fetchMoviesBySort}
+          />
+        } 
+          />
         
       
       
        </Routes>
        </BrowserRouter>
     </div>
-  )
-}
+  );
+};
 
-export default App
+
+export default App;

@@ -1,0 +1,155 @@
+.movie-card {
+  width: 100%;
+  cursor: pointer;
+
+  color: #fff8f0;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+}
+.movie-poster-wrapper {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 2 / 3;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+
+  background: #241014;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.35);
+
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.movie-card:hover .movie-poster-wrapper {
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(242, 195, 107, 0.25);
+}
+.movie-poster {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.movie-card:hover .movie-poster {
+  transform: scale(1.05);
+}
+.movie-rating {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  padding: 6px 9px;
+
+  border-radius: 8px;
+
+  background: rgba(22, 9, 12, 0.88);
+
+  color: #f2c36b;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  backdrop-filter: blur(8px);
+}
+.movie-card-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  padding-bottom: 20px;
+
+  background: linear-gradient(
+    to top,
+    rgba(22, 9, 12, 0.9),
+    rgba(22, 9, 12, 0.2) 55%,
+    transparent
+  );
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .movie-card-overlay {
+  opacity: 1;
+}
+
+.movie-card-overlay span {
+  padding: 8px 16px;
+
+  border: 1px solid rgba(242, 195, 107, 0.5);
+  border-radius: 20px;
+
+  background: rgba(22, 9, 12, 0.7);
+
+  color: #f2c36b;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.movie-card-info {
+  padding: 12px 3px 0;
+}
+
+.movie-card-info h2 {
+  margin: 0;
+
+  overflow: hidden;
+
+  color: #fff8f0;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.movie-year {
+  margin: 6px 0 0;
+
+  color: #bdaeb0;
+
+  font-size: 0.85rem;
+}
+.poster-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    145deg,
+    #351018,
+    #16090c
+  );
+
+  color: #bdaeb0;
+
+  font-size: 0.9rem;
+}

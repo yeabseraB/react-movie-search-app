@@ -11,6 +11,9 @@ const Explore = ({search, setSearch, fetchMovies, movies, loading, error}) => {
      fetchMovies={fetchMovies}
      />
      <MovieList movies={movies}/> 
+     {loading && <p>Loading...</p>}
+     {error && <p>{error}</p>}
+
     </>
   );
 };
