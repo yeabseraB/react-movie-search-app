@@ -8,7 +8,17 @@ import './Movies.css'
 
 
 const Movies = ({
-  search,setSearch,fetchMovies,movies,selectedGenre,setSelectedGenre,fetchMoviesByGenre,sortOption,setSortOption,fetchMoviesBySort,
+  search,
+  setSearch,
+  fetchMovies,
+  movies,
+  selectedGenre,
+  setSelectedGenre,
+  fetchMoviesByGenre,
+  sortOption,
+  setSortOption,
+  fetchMoviesBySort,
+  addTowatchlist,
 
 }) => {
   useEffect(() =>{
@@ -52,7 +62,9 @@ const Movies = ({
       <option value="latest">Latest</option>
       </select>
       </div>
-      <MovieList movies={movies}/>
+      <MovieList 
+      movies={movies}
+      addTowatchlist={addTowatchlist}/>
     </div>
   )
 }

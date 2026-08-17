@@ -1,0 +1,19 @@
+.watchlist-page {
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+.watchlist-page h1 {
+  margin-bottom: 0.5rem;
+}
+
+.watchlist-count {
+  margin-bottom: 2rem;
+  color: #888;
+}
+
+.watchlist-page .movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}

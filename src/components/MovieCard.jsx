@@ -2,7 +2,7 @@ import React from 'react'
 import { useNavigate } from "react-router-dom";
 import './MovieCard.css';
 
-const MovieCard = ({ movie }) => {
+const MovieCard = ({ movie, addTowatchlist }) => {
   const navigate = useNavigate();
   return (
     <article className="movie-card"
@@ -31,9 +31,16 @@ const MovieCard = ({ movie }) => {
       <p className="movie-year">
           {movie.release_date?.slice(0, 4)}
         </p>
-        
+        <button className="watchlist-btn"onClick={(e) => 
+          {e.stopPropagation();
+          addTowatchlist(movie)}
+        }
+        >
+        Add to Watchlist
+      </button>
     </article>
   );
 }
 
 export default MovieCard;
+    

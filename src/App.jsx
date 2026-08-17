@@ -8,6 +8,7 @@ import Hero from './components/Hero';
 import Movies  from './pages/Movies';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MovieDetails from './pages/MovieDetails';
+import Watchlist from './pages/Watchlist';
 
 const App = () => {
   const [search, setSearch] = useState("");
@@ -16,6 +17,7 @@ const App = () => {
   const[selectedGenre, setSelectedGenre] = useState(null);
   const[sortOption, setSortOption] = useState("popular");
   const[error, setError]=useState("");
+  const[watchlist, setWatchlist] = useState([]);
   const url = `https://api.themoviedb.org/3/search/movie?api_key=${import.meta.env.VITE_MOVIE_API_KEY}&query=`;
   const fetchMovies = async (query) =>{
     if(!query.trim()){
@@ -81,7 +83,16 @@ const App = () => {
       setLoading(false);
     }
   };
+  const addTowatchlist = (movie) => {
+    const alreadyExists = watchlist.some((item) => item.id === movie.id);
+    if (alreadyExists) {
+      alert("Movie is already in the watchlist.");
+      return;
+    }
+    setWatchlist((prevList) => [...prevList, movie]);
 
+  };
+  
   return (
     <div>
       <BrowserRouter> 
@@ -103,6 +114,10 @@ const App = () => {
           path="/movie/:id"
           element={<MovieDetails />}
         />
+        <Route 
+        path="/watchlist" 
+        element={<Watchlist watchlist={watchlist} />}>
+        </Route>
           <Route path="/movies" element={
           <Movies
           search={search}
@@ -115,6 +130,7 @@ const App = () => {
           sortOption = {sortOption}
           setSortOption = {setSortOption}
           fetchMoviesBySort = {fetchMoviesBySort}
+          addTowatchlist={addTowatchlist}
           />
         } 
           />
