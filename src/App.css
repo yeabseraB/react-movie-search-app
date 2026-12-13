@@ -1,23 +1,17 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  color: #F8FAFC;
-  min-height: 100vh;
+  overflow-x: hidden;
 }
-
-.movie-card{
-  background-color: #242424;
-  color: white;
-  padding: 16px;
-  border-radius: 12px;
-}
-
-
-.movie-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  padding: 30px;
-}
-
-

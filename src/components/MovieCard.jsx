@@ -1,9 +1,18 @@
 import React from 'react' 
+import REact, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import './MovieCard.css';
 
 const MovieCard = ({ movie, addTowatchlist }) => {
   const navigate = useNavigate();
+  const [showToast, setShowToast] = React.useState(false);
+
+  const handleAddToWatchlist = (movie) => {
+    addTowatchlist(movie);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 3000);
+  };
+
   return (
     <article className="movie-card"
     onClick={() => navigate(`/movie/${movie.id}`)}>
@@ -31,16 +40,18 @@ const MovieCard = ({ movie, addTowatchlist }) => {
       <p className="movie-year">
           {movie.release_date?.slice(0, 4)}
         </p>
-        <button className="watchlist-btn"onClick={(e) => 
+        <button className="add-watchlist-btn"onClick={(e) => 
           {e.stopPropagation();
-          addTowatchlist(movie)}
+          handleAddToWatchlist(movie)}
         }
         >
         Add to Watchlist
       </button>
+      {showToast && ( < div className="watchlist-toast">
+       ✓ {movie.title} added to watchlist!
+      </div>)}
     </article>
   );
 }
 
 export default MovieCard;
-    

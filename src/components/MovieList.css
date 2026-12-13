@@ -1,12 +1,277 @@
+
+/* =================================
+   MOVIE GRID
+================================= */
+
 .movie-list {
-  width: 100%;
-  max-width: 1200px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 
-  margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 
-  display: grid;
+    gap: 35px 22px;
+}
 
-  grid-template-columns: repeat(5, 1fr);
+/* =================================
+   MOVIE CARD
+================================= */
 
-  gap: 28px 18px;
+.movie-list .movie-card {
+    width: 100%;
+    min-width: 0;
+
+    cursor: pointer;
+    color: #fff8f0;
+
+    transition: transform 0.3s ease;
+}
+
+.movie-list .movie-card:hover {
+    transform: translateY(-7px);
+}
+
+/* =================================
+   POSTER
+================================= */
+
+.movie-list .movie-poster-wrapper {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 2 / 3;
+
+    overflow: hidden;
+    border-radius: 14px;
+
+    background: #241014;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+
+    transition: box-shadow 0.3s ease;
+}
+
+/* Important: matches your existing JSX img */
+
+.movie-list .movie-poster-wrapper img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.movie-list .movie-card:hover .movie-poster-wrapper img {
+    transform: scale(1.06);
+}
+
+.movie-list .movie-card:hover .movie-poster-wrapper {
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(180, 154, 98, 0.4);
+}
+
+/* =================================
+   RATING BADGE
+================================= */
+
+.movie-list .movie-rating {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    padding: 7px 10px;
+
+    border-radius: 8px;
+
+    background: rgba(22, 9, 12, 0.9);
+    border: 1px solid rgba(180, 154, 98, 0.25);
+
+    color: #d1b77e;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    backdrop-filter: blur(8px);
+}
+
+/* =================================
+   HOVER OVERLAY
+================================= */
+
+.movie-list .movie-card-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    padding-bottom: 22px;
+
+    background: linear-gradient(
+        to top,
+        rgba(22, 9, 12, 0.9),
+        rgba(22, 9, 12, 0.2) 55%,
+        transparent
+    );
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.movie-list .movie-card:hover .movie-card-overlay {
+    opacity: 1;
+}
+
+.movie-list .movie-card-overlay span {
+    padding: 9px 17px;
+
+    border: 1px solid rgba(180, 154, 98, 0.5);
+    border-radius: 25px;
+
+    background: rgba(22, 9, 12, 0.85);
+
+    color: #d1b77e;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* =================================
+   MOVIE INFORMATION
+================================= */
+
+.movie-list .movie-card-info {
+    padding: 13px 2px 0;
+}
+
+.movie-list .movie-card-info h2 {
+    margin: 0;
+
+    overflow: hidden;
+
+    color: #fff8f0;
+
+    font-size: 0.98rem;
+    font-weight: 650;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.movie-list .movie-year {
+    margin: 6px 0 0;
+
+    color: #bdaeb0;
+
+    font-size: 0.83rem;
+}
+
+/* =================================
+   POSTER PLACEHOLDER
+================================= */
+
+.movie-list .poster-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        #351018,
+        #16090c
+    );
+
+    color: #bdaeb0;
+    font-size: 0.9rem;
+}
+
+/* =================================
+   WATCHLIST BUTTON
+================================= */
+
+.movie-list .add-watchlist-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 10px;
+
+    background: #f0e4e5;
+    color: #641c30;
+
+    border: 1px solid #c99ba5;
+    border-radius: 9px;
+
+    font-size: 0.83rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.movie-list .add-watchlist-btn:hover {
+    background: #b49a62;
+    color: #241014;
+    border-color: #d1b77e;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(100, 28, 48, 0.3);
+}
+
+.movie-list .add-watchlist-btn:active {
+    transform: translateY(0);
+}
+
+.movie-list .add-watchlist-btn:focus-visible {
+    outline: 2px solid #d1b77e;
+    outline-offset: 3px;
+}
+
+/* =================================
+   RESPONSIVE GRID
+================================= */
+
+@media (max-width: 1100px) {
+    .movie-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px 20px;
+    }
+}
+
+@media (max-width: 800px) {
+    .movie-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px 16px;
+    }
+}
+
+@media (max-width: 550px) {
+    .movie-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 14px;
+    }
+
+    .movie-list .movie-card-info h2 {
+        font-size: 0.88rem;
+    }
+
+    .movie-list .add-watchlist-btn {
+        padding: 10px 6px;
+        font-size: 0.76rem;
+    }
+}
+
+@media (max-width: 350px) {
+    .movie-list {
+        gap: 20px 10px;
+    }
 }

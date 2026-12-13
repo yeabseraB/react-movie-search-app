@@ -1,126 +1,165 @@
-/* Container & Base Styles */
 .movies-page {
-  min-height: 100vh;
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 65px 6% 100px;
 
-  padding: 70px 5% 100px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(100, 28, 48, 0.28),
+            transparent 55%
+        ),
+        #16090c;
 
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(74, 17, 24, 0.35),
-      transparent 45%
-    ),
-    #16090c;
-
-  color: #fff8f0;
+    color: #fff8f0;
 }
 .movies-header {
-  margin-bottom: 24px;
-  text-align: center;
+    max-width: 1200px;
+    margin: 0 auto 35px;
+    text-align: center;
 }
+
 .movies-header h1 {
-  font-size: 2.2rem;
-  font-weight: 700;
-  margin: 0 0 6px 0;
-  color: #ffffff;
-  text-transform: capitalize;
-  text-align: center;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 0 0 12px;
+
+    color: #ffffff;
+    text-transform: capitalize;
 }
+
 .movies-header p {
-  color: #bdaeb0;
-  font-size: 0.95rem;
-  margin: 0;
+    color: #bdaeb0;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    margin: 0;
+    line-height: 1.6;
+}
+.movies-page > div {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
 }
 .movies-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 24px;
-  margin-bottom: 32px;
-  width: 100%;
+    max-width: 1200px;
+    width: 100%;
+    margin: 30px auto 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
-
-/* Genre Buttons Layout */
 .genre {
-  display: flex;
-
-  align-items: center;
-
-  gap: 8px;
-
-  flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .genre button {
-  padding: 8px 15px;
+    padding: 9px 17px;
 
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 25px;
 
-  background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cfc1c3;
 
-  color: #cfc1c3;
+    font-size: 0.85rem;
+    font-weight: 500;
 
-  font-size: 0.85rem;
+    cursor: pointer;
 
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    transition: all 0.25s ease;
 }
 
 .genre button:hover {
-  border-color: rgba(242, 195, 107, 0.5);
-
-  color: #f2c36b;
+    background: rgba(180, 154, 98, 0.12);
+    border-color: #b49a62;
+    color: #d1b77e;
+    transform: translateY(-2px);
 }
-/* Active Genre Styling */
+
 .genre button.active {
-  background: #f2c36b;
+    background: #b49a62;
+    border-color: #b49a62;
+    color: #241014;
+    font-weight: 700;
 
-  border-color: #f2c36b;
-
-  color: #241014;
-
-  font-weight: 600;
-}
-.movies-controls {
-  max-width: 1200px;
-
-  margin-top: 24px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 35px;
+    box-shadow: 0 4px 12px rgba(180, 154, 98, 0.18);
 }
 .movies-controls select {
-  min-width: 150px;
+    min-width: 165px;
+    padding: 11px 15px;
 
-  padding: 10px 14px;
+    border: 1px solid rgba(180, 154, 98, 0.35);
+    border-radius: 10px;
 
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
+    background: #241014;
+    color: #fff8f0;
 
-  background: #241014;
+    font-size: 0.9rem;
+    font-weight: 500;
 
-  color: #fff8f0;
+    cursor: pointer;
+    outline: none;
 
-  font-size: 0.9rem;
-
-  cursor: pointer;
-
-  outline: none;
+    transition: border-color 0.3s ease;
 }
 
+.movies-controls select:hover,
 .movies-controls select:focus {
-  border-color: rgba(242, 195, 107, 0.7);
+    border-color: #d1b77e;
 }
 
 .movies-controls option {
-  background: #241014;
-  color: #fff8f0;
+    background: #241014;
+    color: #fff8f0;
+}
+
+@media (max-width: 900px) {
+    .movies-page {
+        padding: 50px 4% 80px;
+    }
+
+    .movies-controls {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .movies-controls select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .movies-page {
+        padding: 40px 4% 60px;
+    }
+
+    .movies-header {
+        margin-bottom: 28px;
+    }
+
+    .movies-header h1 {
+        font-size: 2rem;
+    }
+    .movies-header p {
+        font-size: 0.88rem;
+    }
+    .genre {
+        gap: 8px;
+    }
+    .genre button {
+        padding: 8px 13px;
+        font-size: 0.78rem;
+    }
+    .movies-controls {
+        margin-top: 22px;
+        margin-bottom: 25px;
+    }
 }

@@ -1,3 +1,4 @@
+
 export const genres = [
   { id: null, name: "All" },
   { id: 28, name: "Action" },
